@@ -4,6 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Open-SSPM · Open Source SaaS Security Posture Management</title>
+    <meta name="description" content="Open-SSPM is an open-source platform to discover, monitor, and secure your SaaS environment. Continuous visibility across Okta, GitHub, AWS, and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Open-SSPM · Open Source SaaS Security Posture Management">
+    <meta property="og:description" content="Open-source, self-hosted SaaS security posture management. Continuous visibility, compliance checks, and multi-platform support.">
+    <meta property="og:image" content="https://open-sspm.dev/dist/brand/shield.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Open-SSPM · Open Source SaaS Security Posture Management">
+    <meta name="twitter:description" content="Open-source, self-hosted SaaS security posture management. Continuous visibility, compliance checks, and multi-platform support.">
     <link rel="icon" href="dist/brand/shield.png" type="image/png">
     <script>
         (() => {
@@ -36,7 +44,7 @@
                 </div>
                 <span class="text-xl font-bold tracking-tight">Open-SSPM</span>
             </div>
-            <nav class="ml-auto flex items-center gap-4">
+            <nav class="ml-auto flex items-center gap-2">
                 <a href="https://github.com/open-sspm/open-sspm" class="btn-ghost btn-sm hidden md:flex">GitHub</a>
                 <a href="https://github.com/open-sspm/open-sspm-spec" class="btn-ghost btn-sm hidden md:flex">Spec</a>
                 <button type="button" aria-label="Toggle dark mode" onclick="document.dispatchEvent(new CustomEvent('basecoat:theme'))" class="btn-icon-outline size-9 rounded-full">
@@ -47,8 +55,19 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                     </span>
                 </button>
+                <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="btn-icon-outline size-9 rounded-full md:hidden">
+                    <svg id="mobile-menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                    <svg id="mobile-menu-icon-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
             </nav>
         </header>
+
+        <div id="mobile-menu" class="hidden border-b border-border bg-background/95 backdrop-blur-md md:hidden">
+            <div class="container mx-auto flex flex-col gap-1 px-4 py-3">
+                <a href="https://github.com/open-sspm/open-sspm" class="btn-ghost btn-sm justify-start">GitHub</a>
+                <a href="https://github.com/open-sspm/open-sspm-spec" class="btn-ghost btn-sm justify-start">Spec</a>
+            </div>
+        </div>
 
         <main class="flex-1">
             <!-- Hero -->
@@ -123,7 +142,7 @@
                             Open-SSPM is free and open-source. Join the community and start monitoring your posture today.
                         </p>
                         <div class="flex flex-wrap justify-center gap-4">
-                            <a href="https://github.com/open-sspm/open-sspm" class="btn bg-background text-primary hover:bg-background/90 btn-lg px-8 selection:bg-primary selection:text-primary-foreground">View Docs</a>
+                            <a href="https://github.com/open-sspm/open-sspm" class="btn bg-background text-primary hover:bg-background/90 btn-lg px-8 selection:bg-primary selection:text-primary-foreground">View on GitHub</a>
                         </div>
                     </div>
                 </div>
@@ -141,7 +160,7 @@
                         Made with love in 🇫🇷 Paris
                     </p>
                     <div class="flex items-center gap-6">
-                        <a href="https://github.com/open-sspm" class="text-muted-foreground hover:text-foreground">
+                        <a href="https://github.com/open-sspm" aria-label="Open-SSPM on GitHub" class="text-muted-foreground hover:text-foreground">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                         </a>
                     </div>
@@ -159,9 +178,29 @@
     </script>
     <script type="module">
         import "basecoat";
-        // Simple entry for Basecoat components to initialize
+
         document.addEventListener('DOMContentLoaded', () => {
-            console.log('Open-SSPM website initialized');
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('mobile-menu-icon-open');
+            const iconClose = document.getElementById('mobile-menu-icon-close');
+
+            btn?.addEventListener('click', () => {
+                const isOpen = !menu.classList.contains('hidden');
+                menu.classList.toggle('hidden', isOpen);
+                btn.setAttribute('aria-expanded', String(!isOpen));
+                iconOpen.classList.toggle('hidden', !isOpen);
+                iconClose.classList.toggle('hidden', isOpen);
+            });
+
+            menu?.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    btn.setAttribute('aria-expanded', 'false');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                });
+            });
         });
     </script>
 </body>
