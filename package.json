@@ -4,18 +4,10 @@
   "description": "Open-SSPM Website",
   "private": true,
   "scripts": {
-    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/app.css --minify",
-    "build": "npm run build:css && node scripts/prepare-site.mjs",
-    "watch": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/app.css --watch",
-    "deploy": "wrangler pages deploy ./site"
+    "build": "node scripts/prepare-site.mjs",
+    "deploy": "npm run build && wrangler pages deploy ./site"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.2.2",
-    "basecoat-css": "^0.3.11",
-    "tailwindcss": "^4.1.18",
     "wrangler": "^4.80.0"
-  },
-  "dependencies": {
-    "@tabler/icons-webfont": "^3.36.0"
   }
 }
