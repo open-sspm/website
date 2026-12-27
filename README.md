@@ -1,23 +1,21 @@
 # Open-SSPM Website
 
-Static website for [Open-SSPM](https://github.com/open-sspm/open-sspm).
+Static website for [Open-SSPM](https://github.com/open-sspm/open-sspm), served at https://opensspm.com.
+
+The site is a single `index.html` with inline CSS and no build-time dependencies. Images live in `assets/`; product screenshots in `assets/screenshots/` are taken from the public demo at https://demo.opensspm.com.
 
 ## Development
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+Open `index.html` in a browser, or serve the folder with any static server.
 
-2. Build site:
-   ```bash
-   npm run build
-   ```
+## Build
 
-3. Watch CSS:
-   ```bash
-   npm run watch
-   ```
+```bash
+npm install
+npm run build
+```
+
+This copies `index.html` and `assets/` into `site/`.
 
 ## Deployment
 
@@ -26,4 +24,4 @@ Static website for [Open-SSPM](https://github.com/open-sspm/open-sspm).
 - Build command: `npm run build`
 - Build output directory: `site`
 
-If you want to deploy via Wrangler (e.g., from CI), set `CLOUDFLARE_API_TOKEN` and run `npm run deploy`.
+To deploy from your machine or CI with Wrangler, set `CLOUDFLARE_API_TOKEN` and run `npm run deploy`.
